@@ -1,0 +1,23 @@
+# Owner TODO
+
+- Confirm and remove the 20-clients statement if the wording cannot be confirmed.
+- Confirm all existing starting prices and which prices are still current.
+- Confirm reply time before it is shown publicly.
+- Confirm client permission and add real screenshots for Pili Pili Boutique Hotel and Bugesera Lodge.
+- Confirm public repository links and add repository cards.
+- Confirm the owner wants the website and booking claims to remain published.
+- Confirm the location and conflicting addresses, then publish only "Kigali, Rwanda".
+- Confirm current partnerships with iSmart House and BinaryTree before any logos return.
+- Confirm that everyone shown in training photos agreed to appear.
+- Confirm that no identifiable minors appear in the public gallery.
+- Have a Rwandan lawyer review the AI data-processing statements.
+- Confirm where AI processing happens and who can see real data.
+- Remove the "No client has used this service yet" statement after the first pilot ends and the client agrees.
+- Confirm the workshop agenda and required laptop and internet arrangements.
+- Confirm workshop tool names and licences.
+- Confirm the privacy notice and replace the basic privacy page when reviewed.
+- Confirm or delete the old testimonials.
+- Add verification tags for Google Search Console and Bing Webmaster Tools.
+- Create and verify a Kigali service-area Google Business Profile.
+- Choose the directories and GitHub organization profile additions.
+- Flag every [TODO] item that remains in source copy.
