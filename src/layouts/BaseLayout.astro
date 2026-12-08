@@ -1,0 +1,132 @@
+---
+import { ClientRouter } from "astro:transitions";
+import SiteHeader from "../components/SiteHeader";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+
+type Crumb = { label: string; href?: string };
+const {
+  title,
+  description,
+  canonical,
+  activePillar = "",
+  breadcrumbs = [],
+  structuredData = [],
+  noindex = false,
+  ogImage = "https://novacorehub.com/images/social-preview.png",
+} = Astro.props;
+const organization = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "ProfessionalService"],
+  name: "NovaCore hub",
+  url: "https://novacorehub.com/",
+  email: "info@novacorehub.com",
+  telephone: "+250787878745",
+  address: { "@type": "PostalAddress", addressLocality: "Kigali", addressCountry: "RW" },
+  areaServed: { "@type": "Country", name: "Rwanda" },
+  sameAs: [
+    "https://www.linkedin.com/company/novacore-hub/",
+    "https://www.instagram.com/novacorehub/",
+    "https://www.facebook.com/novacorehub/",
+    "https://github.com/softboyai",
+    "https://jmkamanzi.com",
+  ],
+};
+const breadcrumbData = breadcrumbs.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: breadcrumbs.map((crumb: Crumb, index: number) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: crumb.label,
+    item: crumb.href ? new URL(crumb.href, "https://novacorehub.com").href : undefined,
+  })),
+} : null;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("novacore-theme");
+        const darkByDefault = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && darkByDefault)) document.documentElement.classList.add("dark");
+      } catch (error) {
+        console.warn("Saved appearance setting could not be read.", error);
+      }
+    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      document.querySelector('meta[name="theme-color"]').setAttribute(
+        "content",
+        document.documentElement.classList.contains("dark") ? "#071423" : "#ffffff"
+      );
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/images/app-icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NovaCore hub" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TSH76E9ZYD"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-TSH76E9ZYD");
+    </script>
+    <script is:inline>
+      var _iub = window._iub || [];
+      _iub.csConfiguration = { siteId: 4302186, cookiePolicyId: 55523718, lang: "en", storage: { useSiteId: true } };
+    </script>
+    <script async src="https://cs.iubenda.com/autoblocking/4302186.js"></script>
+    <script async src="https://cdn.iubenda.com/cs/gpp/stub.js"></script>
+    <script async src="https://cdn.iubenda.com/cs/iubenda_cs.js"></script>
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    {breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
+    {structuredData.map((schema: object) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader client:load activePillar={activePillar} />
+    <main id="main"><slot /></main>
+    <SiteFooter activePillar={activePillar} />
+    <script is:inline>
+      function novacoreReveal() {
+        const nodes = document.querySelectorAll(".reveal:not(.is-visible)");
+        if (!("IntersectionObserver" in window)) {
+          nodes.forEach((node) => node.classList.add("is-visible"));
+          return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: "0px 0px -24px 0px" });
+        nodes.forEach((node) => observer.observe(node));
+      }
+      document.addEventListener("astro:page-load", novacoreReveal);
+      novacoreReveal();
+    </script>
+  </body>
+</html>
