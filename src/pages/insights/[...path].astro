@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import InsightArticle from "../../components/InsightArticle.astro";
+import InsightsIndex from "../../components/InsightsIndex.astro";
+import { insightArticles, type InsightArticle as InsightArticleData } from "../../data/insights";
+
+export function getStaticPaths() {
+  if (insightArticles.length < 3) return [];
+
+  return [
+    { params: { path: undefined }, props: { kind: "index" } },
+    ...insightArticles.map((article) => ({
+      params: { path: article.slug },
+      props: { kind: "article", article },
+    })),
+  ];
+}
+
+type RouteProps =
+  | { kind: "index" }
+  | { kind: "article"; article: InsightArticleData };
+const { kind, article } = Astro.props as RouteProps;
+const canonical = article
+  ? `https://novacorehub.com/insights/${article.slug}/`
+  : "https://novacorehub.com/insights/";
+const breadcrumbs = article
+  ? [{ label: "Home", href: "/" }, { label: "Insights", href: "/insights/" }, { label: article.title }]
+  : [{ label: "Home", href: "/" }, { label: "Insights" }];
+const relatedArticles = article
+  ? article.related
+      .map((slug) => insightArticles.find((candidate) => candidate.slug === slug))
+      .filter((candidate): candidate is InsightArticleData => candidate !== undefined)
+  : [];
+const articleSchema = article
+  ? [{
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.description,
+      datePublished: article.publishedAt,
+      dateModified: article.updatedAt ?? article.publishedAt,
+      author: {
+        "@type": "Person",
+        name: article.author.name,
+        url: article.author.url,
+      },
+      publisher: { "@type": "Organization", name: "NovaCore hub", url: "https://novacorehub.com/" },
+      mainEntityOfPage: canonical,
+    }]
+  : [];
+---
+
+<BaseLayout
+  title={article ? `${article.title} | NovaCore hub` : "Insights | NovaCore hub"}
+  description={article?.description ?? "Practical notes on AI, software and team training in Rwanda."}
+  canonical={canonical}
+  breadcrumbs={breadcrumbs}
+  structuredData={articleSchema}
+>
+  {kind === "index" ? (
+    <section class="container page-start insights-index">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Insights</span>
+      </nav>
+      <header class="page-hero">
+        <span class="eyebrow section-kicker">Notes for practical work</span>
+        <h1>Insights.</h1>
+        <p class="page-hero__intro">Practical notes on AI, software and team training in Rwanda.</p>
+      </header>
+      <InsightsIndex articles={insightArticles} />
+    </section>
+  ) : article ? (
+    <InsightArticle article={article} relatedArticles={relatedArticles} />
+  ) : null}
+</BaseLayout>

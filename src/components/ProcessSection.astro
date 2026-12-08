@@ -1,0 +1,16 @@
+---
+const steps = [
+  ["Pick one problem", "Choose one repeatable task that costs your team time or money."],
+  ["Agree one number", "Record a measure such as minutes per task, claims sent back or stock-outs."],
+  ["Build and test", "Use made-up or consented sample data."],
+  ["Measure and decide", "Check the number again. You decide what happens next."],
+];
+---
+<section class="section section--soft">
+  <div class="container-inner">
+    <div class="section-heading"><span class="eyebrow section-kicker">A clear start</span><h2>How a pilot works.</h2></div>
+    <ol class="process-grid">
+      {steps.map(([title, text], index) => <li class="process-card"><span class="process-number">0{index + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+    </ol>
+  </div>
+</section>

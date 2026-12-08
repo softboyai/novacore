@@ -1,0 +1,91 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageContent from "../components/PageContent.astro";
+import { allPages, type SitePage } from "../data/pages";
+
+export function getStaticPaths() {
+  return allPages
+    .map((page) => ({ params: { path: page.path }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: SitePage };
+const segments = page.path.split("/");
+const breadcrumbLabels: Record<string, string> = {
+  solutions: "Solutions",
+  "ai-engineering": "AI engineering",
+  "web-and-booking-systems": "Web and booking systems",
+  seo: "SEO",
+  academy: "Academy",
+  workshops: "Workshops",
+  universities: "Universities",
+  industries: "Industries",
+  health: "Health and clinics",
+  finance: "Finance and SACCOs",
+  agriculture: "Agriculture",
+  legal: "Legal",
+  hospitality: "Hospitality and tourism",
+  education: "Education and universities",
+  ngos: "NGOs",
+  "sme-retail": "SMEs and retail",
+  work: "Work",
+  about: "About",
+  contact: "Contact",
+  privacy: "Privacy",
+};
+const breadcrumbs = [{ label: "Home", href: "/" }, ...segments.map((segment, index) => ({
+  label: breadcrumbLabels[segment] ?? segment,
+  href: index < segments.length - 1 ? `/${segments.slice(0, index + 1).join("/")}/` : undefined,
+}))];
+const canonical = `https://novacorehub.com/${page.path}/`;
+const parentPath = page.path.includes("/") ? page.path.slice(0, page.path.lastIndexOf("/")) : "";
+const parentPage = allPages.find((candidate) => candidate.path === parentPath);
+const related = page.related ?? [
+  ...(parentPage ? [{ title: parentPage.heading, href: `/${parentPath}/`, label: "Parent page" }] : []),
+  { title: "AI engineering", href: "/solutions/ai-engineering/", label: "Pilot offer" },
+  { title: "Team workshops", href: "/academy/workshops/", label: "Workshop" },
+  ...(page.kind === "contact" ? [] : [{ title: "Contact NovaCore hub", href: "/contact/", label: "Start a conversation" }]),
+];
+const pageWithRelated = { ...page, related };
+const structuredData: Record<string, unknown>[] = [];
+if (page.activePillar === "solutions") {
+  structuredData.push({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: page.heading,
+    provider: { "@type": "Organization", name: "NovaCore hub", url: "https://novacorehub.com/" },
+    areaServed: { "@type": "Country", name: "Rwanda" },
+    url: canonical,
+  });
+}
+if (page.kind === "about") {
+  structuredData.push({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Jean Marie Vianney Kamanzi",
+    jobTitle: "Founder and engineer",
+    url: "https://jmkamanzi.com",
+    worksFor: { "@type": "Organization", name: "NovaCore hub" },
+  });
+}
+if (page.faq?.length) {
+  structuredData.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: page.faq.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonical={canonical}
+  activePillar={page.activePillar ?? ""}
+  breadcrumbs={breadcrumbs}
+  structuredData={structuredData}
+>
+  <PageContent page={pageWithRelated} breadcrumbs={breadcrumbs} />
+</BaseLayout>

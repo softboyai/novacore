@@ -1,0 +1,12 @@
+---
+import type { Faq } from "../data/pages";
+const { faqs = [] } = Astro.props as { faqs: Faq[] };
+---
+{faqs.length > 0 && (
+  <section class="faq-section">
+    <div class="container-inner">
+      <h2>Questions and answers</h2>
+      {faqs.map((faq) => <details class="faq-native"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+    </div>
+  </section>
+)}

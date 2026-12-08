@@ -45,7 +45,7 @@ No URL on the site ends in `.html`. Use clean URLs with trailing slashes. `/inde
 ## Naming and positioning
 
 - The brand is written **NovaCore hub**, with a capital N and C and a lowercase "hub". The pillars are **NovaCore Solutions** and **NovaCore Academy**. The domain and email stay novacorehub.com. Use this spelling in every visible place: wordmark, headings, titles, meta tags, footer, structured data.
-- Footer legal line: "NovaCore hub is registered as NOVAcore HUB LTD."
+- Footer legal line: "NovaCore hub is registered as NOVACORE HUB LTD."
 - Company line: NovaCore hub builds AI systems for organizations in Rwanda and teaches their teams to use AI in their own work.
 - The vision is applied AI in every industry. AI here is not only about documents. It covers text, images and video, voice and speech, prediction, search and question answering, optimization, anomaly detection, and agents that finish tasks with human approval.
 - Do not describe the business as "AI automation". Do not mention n8n anywhere.
@@ -107,17 +107,17 @@ Take principles from these references. Do not copy their logos, layouts, code, t
 
 ### Tokens
 
-- Anchor brand colour: navy #0A2A66, used for the logo tile, primary buttons in light mode and glow accents.
-- Solutions accent: blue. Academy accent: teal. Pick values that pass 4.5:1 contrast for text in both modes (for example light mode #1A56DB and #0F766E, dark mode lighter equivalents such as #6EA8FF and #2DD4BF). Define them as CSS variables for each mode.
+- Use the colors sampled from the supplied NovaCore logo: navy #00265A and cyan #00C2EA. Do not substitute generic AI/neon gradients or unrelated accent colors.
+- Keep Solutions in the navy family and Academy in a restrained teal/cyan family, with accessible mode-specific values defined as CSS variables.
 - Dark mode surfaces: near-black navy background, slightly lighter card surface, borders at about 8 percent white, text at about 92 percent white and muted text at about 65 percent. Light mode: white and soft grey.
 - Type: Geist Sans and Geist Mono (self-hosted, open licence, check the licence file) or Inter. Headings weight 600, letter-spacing about -0.02em, sizes with clamp(). Body 17 to 18px with 1.55 line height. Two font files at most.
 - Radius: 10px for buttons and inputs, 16px for cards, full pills for chips and tags. Spacing on an 8px scale.
 
 ### Logo and brand mark
 
-- Wordmark: "NovaCore" in semibold plus "hub" in regular or the accent colour, with a simple monogram mark. Build it as SVG.
-- Check `images/novacore.png` and `images/NOVa1.jpg`. If the existing logo has a baked-in background colour, extract a transparent version. If you cannot, place it on a navy #0A2A66 tile.
-- Produce three lockups: for light backgrounds, for dark backgrounds, and a navy tile (white mark on #0A2A66) used for the favicon, the apple-touch icon (180px), a maskable app icon and the social preview.
+- Use the actual NovaCore Hub logo artwork from `archive/images/novacore.png`; do not invent a monogram or redraw the brand. `images/NOVa1.jpg` is a separate photo asset, not a logo source.
+- The source logo has a baked-in light background. Normalize it to a clean white background and use that consistent treatment for the header, hero, favicon/app icons and social preview.
+- Keep the logo readable at small sizes and on both themes by placing it on a white surface. Derive optimized image assets from the supplied artwork rather than creating new brand shapes.
 - Define a minimum size and clear space. The logo must read on the navbar background in both modes and when the navbar turns to frosted glass.
 
 ### Navbar

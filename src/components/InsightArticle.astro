@@ -1,0 +1,93 @@
+---
+import type { InsightArticle as InsightArticleData } from "../data/insights";
+
+const { article, relatedArticles } = Astro.props as {
+  article: InsightArticleData;
+  relatedArticles: InsightArticleData[];
+};
+const publishedDate = new Date(article.publishedAt).toLocaleDateString("en-RW", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const updatedDate = article.updatedAt
+  ? new Date(article.updatedAt).toLocaleDateString("en-RW", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    })
+  : undefined;
+---
+
+<article class="container insight-article">
+  <nav aria-label="Breadcrumb" class="breadcrumb">
+    <a href="/">Home</a><span aria-hidden="true">/</span>
+    <a href="/insights/">Insights</a><span aria-hidden="true">/</span>
+    <span aria-current="page">{article.title}</span>
+  </nav>
+  <header class="insight-article__header">
+    <span class="eyebrow section-kicker">NovaCore hub insights</span>
+    <h1>{article.title}</h1>
+    <p class="insight-article__dek">{article.description}</p>
+    <p class="insight-article__byline">
+      By {article.author.url ? <a href={article.author.url}>{article.author.name}</a> : article.author.name}
+      <span aria-hidden="true">·</span>
+      <time datetime={article.publishedAt}>{publishedDate}</time>
+      {updatedDate && <><span aria-hidden="true">·</span><span>Updated <time datetime={article.updatedAt}>{updatedDate}</time></span></>}
+    </p>
+  </header>
+
+  <div class="insight-article__layout">
+    <div class="insight-article__body">
+      {article.sections.map((section) => (
+        <section>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {section.bullets && <ul>{section.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
+        </section>
+      ))}
+      <section class="insight-article__sources" aria-labelledby="insight-sources-heading">
+        <h2 id="insight-sources-heading">Sources</h2>
+        <ol>
+          {article.sources.map((source) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+              {source.publisher && <span> {source.publisher}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+
+    {relatedArticles.length > 0 && (
+      <aside class="insight-article__related" aria-labelledby="related-insights-heading">
+        <h2 id="related-insights-heading">Related insights</h2>
+        <ul>
+          {relatedArticles.map((related) => <li><a href={`/insights/${related.slug}/`}>{related.title}</a></li>)}
+        </ul>
+      </aside>
+    )}
+  </div>
+</article>
+
+<style>
+  .insight-article { padding-top: 108px; padding-bottom: 80px; }
+  .insight-article__header { max-width: 860px; padding-block: 34px 46px; }
+  .insight-article__header h1 { margin-top: 14px; font-size: clamp(2.7rem, 6vw, 5rem); }
+  .insight-article__dek { max-width: 720px; font-size: clamp(18px, 2.2vw, 22px); }
+  .insight-article__byline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 24px 0 0; font-size: 14px; }
+  .insight-article__byline a { color: var(--solutions); text-decoration: underline; text-underline-offset: 3px; }
+  .insight-article__layout { display: grid; grid-template-columns: minmax(0, 760px) minmax(200px, 280px); gap: clamp(32px, 7vw, 86px); align-items: start; }
+  .insight-article__body > section + section { margin-top: 40px; }
+  .insight-article__body h2,.insight-article__related h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .insight-article__body p,.insight-article__body li { font-size: 17px; line-height: 1.75; }
+  .insight-article__body li + li { margin-top: 8px; }
+  .insight-article__sources { border-top: 1px solid var(--line); padding-top: 28px; }
+  .insight-article__sources a,.insight-article__related a { text-decoration: underline; text-underline-offset: 3px; }
+  .insight-article__related { position: sticky; top: 92px; border: 1px solid var(--line); border-radius: 14px; padding: 20px; background: var(--canvas-raised); }
+  .insight-article__related ul { display: grid; gap: 14px; margin: 0; padding-left: 18px; }
+  .insight-article__related li { color: var(--solutions); font-size: 14px; }
+  @media (max-width: 760px) { .insight-article__layout { grid-template-columns: 1fr; } .insight-article__related { position: static; } }
+</style>
