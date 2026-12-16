@@ -7,6 +7,7 @@ export type PageKind =
   | "ai-engineering"
   | "web-booking"
   | "seo"
+  | "medledger"
   | "academy"
   | "workshop"
   | "university"
@@ -70,6 +71,15 @@ const pages: SitePage[] = [
     description: "Technical SEO, local SEO, Google Business Profile and business email setup for businesses in Kigali and across Rwanda.",
     heading: "Be found by the customers already searching for you.",
     intro: "Technical SEO, local search, Google Business Profile and business email setup help customers find the right information about your business.",
+    activePillar: "solutions",
+  },
+  {
+    path: "solutions/medledger",
+    kind: "medledger",
+    title: "MedLedger: Insurance Claims Checks for Clinics in Rwanda | NovaCore hub",
+    description: "Check health insurance claims against insurer tariffs and rules before submission. Runs locally. A NovaCore hub product for clinics and insurers in Rwanda.",
+    heading: "Fix insurance claims before you send them.",
+    intro: "MedLedger checks each claim against the insurer's tariff and rules, shows what to fix and why, and keeps patient data on your own computer.",
     activePillar: "solutions",
   },
   {

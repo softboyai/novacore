@@ -615,6 +615,11 @@ p { color: var(--ink-soft); }
 .use-case-grid--detail { margin-top: 18px; }
 .related-card h2 { margin-top: 17px; font-size: clamp(1.8rem,3vw,2.6rem); }
 .about-grid { display: grid; grid-template-columns: minmax(230px,.7fr) 1.3fr; gap: clamp(32px,7vw,80px); align-items: center; }
+.medledger-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.medledger-gallery__item img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--canvas-soft); }
+.medledger-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.medledger-steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+@media(max-width:650px) { .medledger-grid,.medledger-steps { grid-template-columns: 1fr; } }
 .about-portrait { max-width: 390px; overflow: hidden; border-radius: 18px; background: var(--canvas); }
 .about-portrait img { width: 100%; aspect-ratio: 5/7; object-fit: cover; }
 .plain-links { display: flex; flex-wrap: wrap; gap: 18px; }
@@ -651,5 +656,5 @@ p { color: var(--ink-soft); }
 .desktop-nav button[data-active] .pillar-dot { display: inline-block; }
 @media(max-width:900px) { .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .format-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .use-case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:800px) { .contact-layout { grid-template-columns: 1fr; } }
-@media(max-width:650px) { .two-column,.split-grid,.about-grid { grid-template-columns: 1fr; gap: 22px; } .service-grid,.format-grid,.outcome-grid,.use-case-grid,.related-links { grid-template-columns: 1fr; } .industry-result__head { align-items: start; flex-direction: column; } .service-card { min-height: 0; } .about-portrait { width: min(100%,300px); } }
+@media(max-width:650px) { .two-column,.split-grid,.about-grid { grid-template-columns: 1fr; gap: 22px; } .service-grid,.format-grid,.outcome-grid,.use-case-grid,.related-links,.medledger-gallery { grid-template-columns: 1fr; } .industry-result__head { align-items: start; flex-direction: column; } .service-card { min-height: 0; } .about-portrait { width: min(100%,300px); } }
 @media(max-width:560px) { .form-grid { grid-template-columns: 1fr; } .field--full { grid-column: auto; } }

@@ -137,16 +137,39 @@ const faqs = page.faq ?? [];
               </article>
             ))}
           </div>
+          {industry.slug === "health" && <a class="text-link" href="/solutions/medledger/">See MedLedger</a>}
           <p class="academy-session"><strong>Academy session:</strong> {industry.academy}</p>
         </div>
       </section>
       <section class="section">
         <div class="container-inner split-grid">
           <article class="related-card"><span class="eyebrow section-kicker">NovaCore Solutions</span><h2>Explore a pilot</h2><p>Discuss one task and one measure with the engineer who would build it.</p><a class="text-link" href="/solutions/ai-engineering/">AI engineering <span aria-hidden="true">↗</span></a></article>
+          {industry.slug === "health" && <article class="related-card"><span class="eyebrow section-kicker">NovaCore Solutions</span><h2>MedLedger: claims checks that run on your own computer</h2><p>MedLedger checks claims against insurer tariffs and rules before they are sent, and shows what to fix and why. Patient data stays on your machine.</p><a class="button button--solutions" href="/solutions/medledger/">Explore MedLedger</a></article>}
           <article class="related-card"><span class="eyebrow section-kicker">NovaCore Academy</span><h2>Train the team</h2><p>Help staff understand what AI can do and where a person should decide.</p><a class="text-link" href="/academy/workshops/">Team workshops <span aria-hidden="true">↗</span></a></article>
         </div>
       </section>
       <FaqSection faqs={faqs} />
+    </>
+  )}
+
+  {page.kind === "medledger" && (
+    <>
+      <section class="section section--tight section--soft"><div class="container-inner"><h2>The problem</h2><p>Claims come back rejected or cut when the bill does not match the insurer's tariff or rules. Staff fix and resend them by hand, and payment slows down.</p></div></section>
+      <section class="section"><div class="container-inner"><h2>What MedLedger does</h2><div class="service-grid medledger-grid">
+        <article class="service-card"><h3>Reads claims</h3><p>Import CSV, JSON, PDF or image files.</p></article>
+        <article class="service-card"><h3>Checks them</h3><p>Missing information, duplicate services, pre-authorization, tariffs, eligibility and benefit limits.</p></article>
+        <article class="service-card"><h3>Shows the fix</h3><p>One plain reason per flag, with the tariff line or policy passage behind it.</p></article>
+        <article class="service-card"><h3>Sends doubtful cases to a person</h3><p>A medical officer records a decision or returns the claim with a reason.</p></article>
+      </div></div></section>
+      <section class="section section--soft"><div class="container-inner"><h2>How it works</h2><ol class="process-grid medledger-steps"><li class="process-card"><span class="process-number">01</span><h3>Import a batch of claims.</h3></li><li class="process-card"><span class="process-number">02</span><h3>Fix what is flagged and the claim rechecks.</h3></li><li class="process-card"><span class="process-number">03</span><h3>Export the clean claims as a file for the insurer.</h3></li></ol></div></section>
+      <section class="section"><div class="container-inner"><h2>Private by design</h2><p>MedLedger runs on your own computer. The AI model runs locally too, so claim and policy data are not sent to the cloud.</p><p>Any pilot will use made-up or consented sample data. Clinics, hospitals and insurers are private; screenshots shown here are sample data and do not represent actual organizations. Before handling personal data, the pilot will be scoped to comply with Rwanda's Law 058/2021 on the protection of personal data and privacy.</p></div></section>
+      <section class="section section--soft"><div class="container-inner"><h2>What it is and is not</h2><p>MedLedger supports pre-submission review. It does not pay claims, approve coverage, or connect to insurer systems. The AI only suggests, and a qualified person makes the final decision.</p></div></section>
+      <section class="section"><div class="container-inner"><h2>Who it is for</h2><p>Clinics and hospitals that want fewer rejected claims. Insurers and claims administrators that want faster, more consistent checks.</p></div></section>
+      <section class="section section--soft"><div class="container-inner"><h2>Sample data</h2><div class="medledger-gallery" role="group" aria-label="MedLedger screenshots using sample data">
+        {[329, 330, 331, 332].map((number) => <figure class="academy-photo medledger-gallery__item"><img src={`/images/Screenshot (${number}).png`} alt={`MedLedger screen ${number} showing sample data only. No actual clinic, hospital or insurer information.`} loading="lazy" decoding="async" /><figcaption>Sample data</figcaption></figure>)}
+      </div></div></section>
+      <section class="section"><div class="container-inner"><h2>Start with a pilot</h2><p>Pick one batch of claims, agree one number such as claims sent back, test with made-up or consented sample data, then decide.</p><a class="text-link" href="/#pilot">How a pilot works</a></div></section>
+      <section class="section section--tight section--soft"><div class="container-inner medledger-contact"><span class="eyebrow section-kicker">Start a conversation</span><h2>Talk about a MedLedger pilot.</h2><p>Book a 20-minute call or email NovaCore hub.</p><div class="contact-methods"><a class="contact-method" href={enquiryEmailHref("MedLedger enquiry")}>Book via email</a><a class="contact-method" href="tel:+250787878745">Call 0787878745</a></div></div></section>
     </>
   )}
 
