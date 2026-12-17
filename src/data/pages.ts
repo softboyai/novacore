@@ -8,6 +8,7 @@ export type PageKind =
   | "web-booking"
   | "seo"
   | "medledger"
+  | "preclearance"
   | "academy"
   | "workshop"
   | "university"
@@ -81,6 +82,25 @@ const pages: SitePage[] = [
     heading: "Fix insurance claims before you send them.",
     intro: "MedLedger checks each claim against the insurer's tariff and rules, shows what to fix and why, and keeps patient data on your own computer.",
     activePillar: "solutions",
+  },
+  {
+    path: "solutions/pre-clearance",
+    kind: "preclearance",
+    title: "Rwanda Customs Pre-Clearance Software | NovaCore hub",
+    description: "Review Rwanda import files before clearance. NovaCore Pre-Clearance extracts shipment data, checks documents, tariff codes and permits, and prepares a review report.",
+    heading: "Check Rwanda customs files before clearance.",
+    intro: "NovaCore Pre-Clearance is a demo for Rwanda import teams and clearing agents. It reads invoices, packing lists, bills of lading and permits, then helps reviewers spot missing or mismatched details before they prepare a declaration.",
+    activePillar: "solutions",
+    related: [
+      { title: "Logistics and trade", href: "/industries/logistics/", label: "Related industry" },
+      { title: "Contact NovaCore hub", href: "/contact/", label: "Start a conversation" },
+    ],
+    faq: [
+      { question: "What files can NovaCore Pre-Clearance review?", answer: "The demo accepts shipment documents such as commercial invoices, packing lists, bills of lading and permit files. Extraction depends on document quality, and reviewers can correct uncertain fields." },
+      { question: "Does it submit customs declarations to ReSW or ASYCUDA?", answer: "No. ReSW is simulated. The auto-fill preview stops before submission and is not connected to ReSW or ASYCUDA." },
+      { question: "Are the tariff rates and permit rules official?", answer: "No. Demo rates and permit rules are unverified. Confirm current requirements with Rwanda Revenue Authority and the relevant agencies before filing." },
+      { question: "Can I upload real customer shipment documents?", answer: "This is a sample-data demo. Do not upload real customer or importer documents unless a pilot has agreed in writing how those files are processed and protected." },
+    ],
   },
   {
     path: "academy",

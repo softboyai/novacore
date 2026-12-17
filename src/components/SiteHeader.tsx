@@ -26,6 +26,7 @@ const solutionItems: Item[] = [
   { href: "/solutions/web-and-booking-systems/", title: "Web and booking systems", detail: "Websites, booking flows and admin dashboards.", Icon: Code2 },
   { href: "/solutions/seo/", title: "Technical and local SEO", detail: "Help the right customers find your business.", Icon: Search },
   { href: "/solutions/medledger/", title: "MedLedger", detail: "Insurance claims checks for clinics.", Icon: Building2 },
+  { href: "/solutions/pre-clearance/", title: "Pre-Clearance", detail: "Review Rwanda customs files before clearance.", Icon: Building2 },
   { href: "/solutions/", title: "Full-stack software", detail: "React, Node.js, PostgreSQL and MongoDB.", Icon: Workflow },
 ];
 
